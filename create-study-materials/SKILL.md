@@ -13,13 +13,13 @@ Create material a learner can study independently, reason with, and apply. Treat
 - Establish the target capability: what the learner should be able to explain, calculate, build, diagnose, evaluate, or perform. Infer it from the conversation where possible.
 - Identify prerequisite knowledge, supplied references, preferred deliverables, and practical constraints. Ask only for missing information that materially changes the work; proceed with stated assumptions otherwise.
 - Match the requested scale. A single lesson remains a lesson; a handbook develops the full prerequisite-to-application path. Let required explanations determine length. A page count or a multiple of an earlier word count is not a substitute for depth.
-- For a complete handbook, default to a printable PDF plus editable source when tools permit. For shorter lessons, follow the requested medium. Publish or deploy only when requested; a local document request does not imply a website deployment.
+- For a complete handbook, default to a printable PDF plus editable source when tools permit. Provide a runnable notebook or companion lab package when calculations or code are central and the work benefits from experimentation; preserve any requested notebook alongside the print edition. For shorter lessons, follow the requested medium. Publish or deploy only when requested; a local document request does not imply a website deployment.
 
 ## 1. Map the learning path
 
 Create a dependency-based outline before drafting. Introduce concepts before relying on them. Group chapters around meaningful capabilities, rather than copying the order of a bibliography.
 
-Prepare a visual concept map showing how the subject's major ideas relate. Distinguish prerequisite, part-of, causal, and comparison relationships; label edges when their meaning would otherwise be ambiguous.
+Place a visual learning map near the beginning of a handbook: show how chapters or modules connect, what each contributes, and how the paths combine to solve a concrete problem. Prepare a concept map showing how the subject's major ideas relate. Distinguish prerequisite, part-of, causal, and comparison relationships; label edges when their meaning would otherwise be ambiguous.
 
 For each main chapter, identify its prerequisites, learning outcomes, central mechanisms, useful visuals, and an application that demonstrates understanding. Connect advanced material back to earlier foundations. Choose the number of chapters for the topic; no fixed chapter count is required.
 
@@ -62,6 +62,8 @@ Make the distinction between description and explanation visible. Naming an algo
 
 Use analogies as an entry point, then map them to the actual mechanism and explain where they break down. Keep historical context when it explains a design choice. Separate evidence, hypothesis, proof, and teaching example.
 
+For mathematical or formal subjects, include the proofs and derivations needed to understand the requested claims, with assumptions, definitions, intermediate steps, and a clear statement of what follows. Connect each abstract proof to a small numerical example, show the calculation step by step, and, when illuminating, contrast a valid input with a failing one. Use appendices for longer proofs or matrix calculations and link them to the relevant chapters. Identify when a full security theorem is outside scope rather than presenting intuition or an example as its proof.
+
 For a handbook, give each main chapter substantial explanation, a worked application, relevant failure cases, practice, and answers. Add a glossary and navigable terminology references when the subject introduces many new terms. End with an integrated application or capstone connecting the major concepts.
 
 **Completion criterion:** a learner can reconstruct the central reasoning and work through an example using the material provided, without needing the originals to fill basic explanatory gaps. Advanced proofs or specialist details outside the chosen scope should be identified honestly.
@@ -95,7 +97,7 @@ Use domain-specific visuals when applicable: packet headers and exchanges for ne
 
 ### Visual style and color palette
 
-Use this palette consistently across the cover, page furniture, diagrams, tables, and companion learning materials:
+Use the following as the default palette across the cover, page furniture, diagrams, tables, and companion learning materials. A palette explicitly chosen for the current book overrides it. The AI FDE book used `#797D62`, `#9B9B7A`, `#D9AE94`, `#FFCB69`, `#72A1E5`, `#806D88`, and `#0D160B` as a book-specific alternative; do not silently apply it to unrelated books:
 
 | Color | Role |
 | --- | --- |
@@ -113,7 +115,9 @@ Include worked examples with intermediate steps and reasoning, followed by exerc
 
 Balance recall with prediction, calculation, diagnosis, implementation, and design judgment. Include a changed-assumption or counterexample exercise where it helps expose shallow understanding. For practical skills, specify observable success criteria and common mistakes.
 
-For labs, state prerequisites, inputs, steps, expected observations, interpretation, and recovery or cleanup when needed. Distinguish examples from actions actually executed. Verify runnable examples in an appropriate environment when available, and clearly identify anything not run. Constructing a lab does not authorize changes to the learner's live systems.
+For labs, state prerequisites, inputs, steps, expected observations, interpretation, and recovery or cleanup when needed. When the subject supports it, build a coherent running example that crosses chapters, with a capstone that applies the pieces together. Provide a companion notebook or standalone labs with setup, commands, small reproducible inputs, and meaningful checks. Prefer offline, standard-library examples where feasible; label optional network, external-model, paid, or credential-dependent exercises. Save actual executed outputs in the notebook or printable lab appendix when requested or useful, and make it clear which are demonstrations rather than live system measurements. Distinguish examples from actions actually executed. Verify runnable examples in an appropriate environment when available, and clearly identify anything not run. Constructing a lab does not authorize changes to the learner's live systems.
+
+For career or professional-development handbooks, adapt the roadmap to the learner's starting skills and target role. Include a staged study plan with approximate time ranges, prerequisites, concrete milestones and deliverables, a capstone, evaluation criteria, and a portfolio or handover artifact when relevant. Treat time estimates as planning aids, not guarantees.
 
 **Completion criterion:** the exercises test the stated learning outcomes, and the solutions explain why the answers follow rather than merely giving final values.
 
@@ -129,7 +133,7 @@ Apply these defaults when producing a printable handbook; user-specified dimensi
 - Keep printed page numbers consistent with physical PDF page numbers so parity and printing remain predictable. Recalculate contents links and page references after every reflow.
 - Start every main chapter at the top of a new odd-numbered page.
 - Fill usable space remaining after a chapter with lightly ruled notes and sketches space. If an intervening even page is needed before the next chapter, use it for notes too. This replaces a fixed half-page notes quota; do not reserve notes space on every content page.
-- Use comfortably readable body text, sharp diagrams, restrained print-friendly color, and clear heading hierarchy. Keep headings with their following content and figures with their captions. Use outer-edge page numbers on facing pages.
+- Use comfortably readable body text, typeset equations and matrices, sharp diagrams, restrained print-friendly color, and clear heading hierarchy. Keep code and saved lab results legible and explicitly connected to the associated discussion. Keep headings with their following content and figures with their captions. Use outer-edge page numbers on facing pages.
 
 Cover and contents blank backs are intentional exceptions to the notes-space rule. Preserve the chapter content when applying a formatting-only revision.
 
@@ -163,9 +167,9 @@ Verify output page counts, exact descending source-page sequences, paired sheet 
 Check the actual generated artifacts, not only the source or intended settings:
 
 - Compare the finished material with learning outcomes and reference coverage. Check prerequisite definitions, explanatory depth, cited claims, and answer completeness.
-- Verify important calculations, example bytes or states, diagram semantics, and agreement between figures and text.
-- Render the PDF and inspect the cover, contents, representative dense pages, diagrams, tables, chapter transitions, and notes spaces. Inspect more pages where reflow or automated checks indicate risk. Fix clipping, overlap, unreadable labels, and orphan headings before delivery.
+- Verify important calculations, proof steps, numerical worked examples, example bytes or states, diagram semantics, and agreement between figures and text. Run self-contained labs and meaningful checks when available; verify saved outputs correspond to the executed code. Report which tests ran and which optional exercises did not.
+- Render the PDF and inspect the cover, contents, representative dense pages, diagrams, tables, chapter transitions, and notes spaces. Inspect more pages where reflow or automated checks indicate risk. Check equation glyphs, matrix alignment, code blocks, and plot labels at print resolution. Fix clipping, overlap, unreadable labels, and orphan headings before delivery.
 - Check all pages for binding-margin violations. Verify odd chapter starts, blank cover/contents backs, correct page references, functioning navigation, and that intended content survived reflow.
 - Report what was actually validated and any material source-access or execution limitations. Do not describe a coverage check as a full scholarly or formal audit.
 
-Deliver the complete PDF, both manual-duplex print PDFs, the page-order manifest, and editable source for substantial handbooks. For other requested media, deliver the corresponding artifact directly. Give a brief account of the result and the relevant print settings. Keep implementation chatter out of the learner-facing book. Preserve the original goal through revisions: improve the requested aspect without silently changing scope, deleting teaching content, or restoring superseded preferences.
+Deliver the complete PDF, both manual-duplex print PDFs, the page-order manifest, and editable source for substantial handbooks. For other requested media, deliver the corresponding artifact directly. Give a brief account of the result, the test results and unrun optional labs, source coverage limitations, and the relevant print settings. If a user reports a download failure, distinguish file validity from delivery failure; provide an accessible alternative only through available, authorized tools and clearly label any preview as incomplete. Keep implementation chatter out of the learner-facing book. Preserve the original goal through revisions: improve the requested aspect without silently changing scope, deleting teaching content, or restoring superseded preferences.
