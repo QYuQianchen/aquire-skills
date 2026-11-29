@@ -17,3 +17,7 @@ python create-study-materials/scripts/export_manual_duplex.py report.pdf --outpu
 ```
 
 For an odd page count, the helper inserts a blank final even back into the print set only, keeping the complete PDF unchanged. Existing output files are protected unless `--overwrite` is specified.
+
+## Coordinated development
+
+[`coordinate-development`](coordinate-development/SKILL.md) guides a coordinator acting as tech lead across human-reviewed milestones, agent planning and implementation reviews, debugging, and practical resolution of disagreements.
